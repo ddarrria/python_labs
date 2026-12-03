@@ -6,16 +6,11 @@ from src.lab08.models import STUDENT_FIELDS, student_from_dict, student_to_dict,
 HEADER = STUDENT_FIELDS
 
 
-def ensure_storage(path) -> None:
+def ensure_storage(path):
     """Создаёт CSV-файл с заголовком, если хранилища ещё нет."""
-    storage = Path(path)
-    storage.parent.mkdir(parents=True, exist_ok=True)
-
-    if not storage.exists():
-        with storage.open("w", encoding="utf-8", newline="") as file:
-            writer = csv.DictWriter(file, fieldnames=STUDENT_FIELDS)
-            writer.writeheader()
-
+    path = Path(path)
+    if not path.exists():
+        save_students(path, [])
 
 
 def load_students(path) -> list[dict]:
@@ -33,7 +28,7 @@ def load_students(path) -> list[dict]:
         if reader.fieldnames is None:
             raise ValueError("В CSV нет строки-заголовка")
 
-        if reader.fieldnames != HEADER:
+        if reader.fieldnames != list(HEADER):
             raise ValueError(f"Неверный заголовок CSV: {reader.fieldnames}, "f"ожидается {HEADER}")
 
         for number, row in enumerate(reader, start=2):
