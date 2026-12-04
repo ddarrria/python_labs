@@ -43,7 +43,7 @@ def load_students(path) -> list[dict]:
 
             try:
                 students.append(student_from_dict(row))
-            except (ValueError, KeyError, TypeError) as e:
+            except ValueError as e:
                 raise ValueError(f"Строка {number}: {e}") from e
 
     return students
