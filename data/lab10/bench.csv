@@ -1,0 +1,5 @@
+operation,n,list_seconds,deque_or_ll_seconds,ratio
+queue,10000,0.004856,0.000261,18.61
+prepend,10000,0.009662,0.001679,5.75
+queue,100000,0.616153,0.002732,225.56
+prepend,100000,1.030099,0.012147,84.80
