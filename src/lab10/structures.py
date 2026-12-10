@@ -21,7 +21,7 @@ def stack_peek(st):
     return st[-1]
 
 
-def stack_is_empty(st: list)-> bool:
+def stack_is_empty(st)-> bool:
     '''Проверить пустоту стека'''
     return not st
 
